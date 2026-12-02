@@ -1,10 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><meta name="google-site-verification" content="bTVZjDYxaLF8l-f4X-1dwgIl2MSzBs5XqFzXDL1i10s" />
+<head>
+<meta name="google-site-verification" content="bTVZjDYxaLF8l-f4X-1dwgIl2MSzBs5XqFzXDL1i10s" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>اهورامتال | اصالت، درخشش، سرمایه</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#f5f0e5;font-family:Tahoma,Arial,sans-serif}
@@ -28,8 +30,14 @@ nav a{color:#e4c66e;text-decoration:none;font-size:14px}
 .order{display:inline-block;color:#111;background:#c7a34b;padding:10px 15px;border-radius:5px;text-decoration:none;font-size:13px;margin-top:12px}
 .about{background:#191919;line-height:2.3;padding:35px 22px;text-align:center}
 footer{text-align:center;padding:25px;color:#c7a34b;background:#080808;font-size:13px;line-height:2}
+.order-form{padding:25px;background:#171717;color:#fff;border-radius:15px;margin:20px auto;max-width:600px}
+.order-form input{display:block;width:100%;padding:12px;margin:10px 0 18px;border-radius:6px;border:1px solid #8b713d;background:#292929;color:white;font-size:15px}
+.order-form label{color:#e4c66e}
+.send-btn{background:#c9a44c;color:#171717;padding:14px;border:0;border-radius:8px;width:100%;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+.send-btn.second{background:#292929;color:#e4c66e;border:1px solid #c9a44c}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -81,21 +89,21 @@ footer{text-align:center;padding:25px;color:#c7a34b;background:#080808;font-size
 <h3>محصول طلایی</h3>
 <p>محصولات خاص و ارزشمند طلا</p>
 <div class="price">قیمت: استعلام روز</div>
-<a class="order" href="https://wa.me/989177280250" target="_blank">سفارش محصول</a>
+<a class="order" href="#order" onclick="selectProduct('محصول طلایی')">سفارش محصول</a>
 </div>
 
 <div class="product">
 <h3>محصول نقره</h3>
 <p>زیبایی و ظرافت در نقره</p>
 <div class="price">قیمت: استعلام روز</div>
-<a class="order" href="https://wa.me/989177280250" target="_blank">سفارش محصول</a>
+<a class="order" href="#order" onclick="selectProduct('محصول نقره')">سفارش محصول</a>
 </div>
 
 <div class="product">
 <h3>محصول مسی</h3>
 <p>هنر و اصالت در محصولات مسی</p>
 <div class="price">قیمت: استعلام روز</div>
-<a class="order" href="https://wa.me/989177280250" target="_blank">سفارش محصول</a>
+<a class="order" href="#order" onclick="selectProduct('محصول مسی')">سفارش محصول</a>
 </div>
 
 </div>
@@ -107,49 +115,68 @@ footer{text-align:center;padding:25px;color:#c7a34b;background:#080808;font-size
 <p>اصالت، درخشش، سرمایه</p>
 </section>
 
-<footer id="contact">
-<h3>ارتباط با اهورامتال</h3>
-<p>برای ثبت سفارش و دریافت اطلاعات محصولات با ما تماس بگیرید.</p>
-<p>شماره تماس و شبکه‌های اجتماعی به‌زودی اضافه می‌شوند.</p>
-<p>© AHOURA METAL</p>
-</footer>
-
-<section dir="rtl" style="padding:25px;background:#171717;color:#fff;border-radius:15px;margin:20px auto;max-width:600px">
-<h2>ثبت سفارش اهورامتال</h2>
+<section class="order-form" id="order">
+<h2 style="color:#e4c66e">ثبت سفارش اهورامتال</h2>
 <p>اصالت، درخشش، سرمایه</p>
 
 <label>نام و نام خانوادگی</label>
-<input id="customer" placeholder="نام شما" style="display:block;width:95%;padding:12px;margin:10px 0">
+<input id="customer" placeholder="نام شما">
 
 <label>نام محصول</label>
-<input id="product" placeholder="مثلاً انگشتر نقره" style="display:block;width:95%;padding:12px;margin:10px 0">
+<input id="product" placeholder="مثلاً انگشتر نقره">
 
 <label>وزن یا تعداد</label>
-<input id="weight" placeholder="وزن یا تعداد" style="display:block;width:95%;padding:12px;margin:10px 0">
+<input id="weight" placeholder="وزن یا تعداد">
 
 <label>شماره تماس</label>
-<input id="phone" placeholder="شماره تماس شما" style="display:block;width:95%;padding:12px;margin:10px 0">
+<input id="phone" type="tel" placeholder="شماره تماس شما">
 
-<button onclick="sendOrder()" style="background:#c9a44c;color:#171717;padding:14px;border:0;border-radius:8px;width:100%;font-size:17px">
-ارسال سفارش در واتساپ
+<button class="send-btn" onclick="sendOrder('989177280250')">
+ارسال سفارش به واتساپ اول
 </button>
+
+<button class="send-btn second" onclick="sendOrder('989337282291')">
+ارسال سفارش به واتساپ دوم
+</button>
+
+<p style="color:#ccc;font-size:12px;text-align:center;line-height:2">
+برای ارسال سفارش به هر دو شماره، هر دو دکمه را جداگانه بزنید.
+</p>
 </section>
 
+<footer id="contact">
+<h3>ارتباط با اهورامتال</h3>
+<p>برای ثبت سفارش و دریافت اطلاعات محصولات با ما تماس بگیرید.</p>
+<p>© AHOURA METAL</p>
+</footer>
+
 <script>
-function sendOrder(){
-const c=document.getElementById('customer').value;
-const p=document.getElementById('product').value;
-const w=document.getElementById('weight').value;
-const ph=document.getElementById('phone').value;
+function selectProduct(name){
+document.getElementById('product').value=name;
+}
+
+function sendOrder(number){
+
+const c=document.getElementById('customer').value.trim();
+const p=document.getElementById('product').value.trim();
+const w=document.getElementById('weight').value.trim();
+const ph=document.getElementById('phone').value.trim();
 
 if(!c||!p||!ph){
-alert("لطفاً اطلاعات ضروری را تکمیل کنید");
+alert("لطفاً نام، محصول و شماره تماس را تکمیل کنید");
 return;
 }
 
-const msg="سفارش اهورامتال\nنام: "+c+"\nمحصول: "+p+"\nوزن: "+w+"\nتلفن: "+ph;
+const msg=
+"سفارش اهورامتال\n"+
+"نام مشتری: "+c+"\n"+
+"محصول: "+p+"\n"+
+"وزن یا تعداد: "+w+"\n"+
+"شماره تماس: "+ph;
 
-window.open("https://wa.me/989337282291?text="+encodeURIComponent(msg),"_blank");
+const url="https://wa.me/"+number+"?text="+encodeURIComponent(msg);
+
+window.open(url,"_blank");
 }
 </script>
 
